@@ -392,28 +392,196 @@ In an authorized lab, ask:
 
 Burp Suite can act as an intercepting proxy in an authorized test environment to inspect HTTP requests and responses. Browser developer tools, Postman, and curl are also useful for learning. Do not intercept or modify other people's traffic or test systems without permission.
 
-## 15. Knowledge checks and verified study record
+## 15. Knowledge checks — original questions, options, and recorded answers
 
-### HTTP quiz — 2026-12-28
-- **Result: 5/5**
-- Topics: request direction, response direction, HTTP message structure, 200 OK, and common HTTP methods.
-- The original exact question wording and all options are not available, so they are not reconstructed.
+This section preserves the questions that could be recovered from the study chats. Where the original choices or answers were not present in the conversation history, that is stated clearly rather than reconstructed.
 
-### Web application architecture quiz — 2026-12-27
-- **Result: 6/6**
-- Topics included CSS, HTML, JavaScript, database, WAF, and front-end/back-end concepts.
-- A browser-versus-web-server question was also discussed; the user answered “browser” correctly.
-- The original exact quiz wording and options are not available, so they are not reconstructed.
+### A. TryHackMe Web Application Overview — architecture quiz (2026-12-27)
 
-### Request headers and body formats review — 2026-12-29
-- **Submitted answers:** `B, A, C, A, C, A, B, A, B, B`
-- **Score:** Not recorded; grading is unavailable in the retrieved study record.
-- Topics: Host, User-Agent, Referer, Cookie, Content-Type, URL-encoded form data, multipart form data, JSON, and XML.
-- The answer sequence is preserved without assigning a score or inventing explanations.
+**Recorded result: 6/6**
 
-### CSP question — 2026-12-29
-- **Question:** Which CSP directive defines where scripts can be loaded from?
-- **Answer:** `script-src`.
+1. **Which technology gives a button its blue colour?**
+   - Recorded answer: CSS
+
+2. **Which technology creates the button?**
+   - Recorded answer: HTML
+
+3. **Which technology makes the button perform an action when clicked?**
+   - Recorded answer: JavaScript
+
+4. **Where is user account information generally stored?**
+   - Recorded answer: Database
+
+5. **Which component helps filter malicious web requests?**
+   - Recorded answer: WAF (Web Application Firewall)
+
+6. **What is the difference between front end and back end?**
+   - Recorded answer: Front end is the browser-facing interface; back end handles server-side operations.
+
+The original multiple-choice options for these six questions were not present in the recovered chat record, so they are not invented here.
+
+### B. TryHackMe URL quiz (2026-12-27)
+
+The exact questions and options were recovered, but no submitted answers or score were found.
+
+1. **In the URL `https://example.com/search?q=linux`, which part is the query string?**
+   - A. `https://example.com`
+   - B. `/search`
+   - C. `?q=linux`
+
+2. **What is the purpose of `#about` in a URL?**
+   - A. Sends a password
+   - B. Points to a section of a webpage
+   - C. Connects to a database
+
+3. **Which part is not normally sent to the server in an HTTP request?**
+   - A. Query String
+   - B. Fragment
+   - C. Both
+
+**Recorded answers:** Not available. **Score:** Not recorded.
+
+### C. HTTP request and response quiz (2026-12-28)
+
+**Recorded result: 5/5**
+
+1. **Which of the following represents the start line of an HTTP request?**
+   - A. `Host`
+   - B. `POST /register HTTP/1.1`
+   - C. The request body
+   - **User's answer:** B
+
+2. **Which of the following is an example of an HTTP request body?**
+   - A. `Content-Type`
+   - B. The start line
+   - C. `{"name":"Rahul","age":21}`
+   - **User's answer:** C
+
+3. **What is the purpose of the empty line in an HTTP request?**
+   - A. Separates headers from the body
+   - B. Stores passwords
+   - C. Connects to a database
+   - **User's answer:** A
+
+4. **Who sends an HTTP request?**
+   - A. Server
+   - B. Client
+   - **User's answer:** B
+
+5. **What does the HTTP status code `200 OK` mean?**
+   - A. Page not found
+   - B. Request succeeded
+   - C. Server error
+   - **User's answer:** B
+
+### D. Request headers and body formats quiz (2026-12-29)
+
+**User's submitted answer sequence:** `B, A, C, A, C, A, B, A, B, B`
+
+**Score:** Not recorded in the recovered record. The questions and choices are preserved below; no score is assigned.
+
+1. **Which request header tells the server which website the request is intended for?**
+   - A. Cookie
+   - B. Host
+   - C. Referer
+   - **User's answer:** B
+
+2. **Which header identifies the client software making the request?**
+   - A. User-Agent
+   - B. Content-Type
+   - C. Host
+   - **User's answer:** A
+
+3. **Which header indicates the webpage from which a request originated?**
+   - A. Cookie
+   - B. Host
+   - C. Referer
+   - **User's answer:** C
+
+4. **Which header tells the server the format of the request body?**
+   - A. Content-Type
+   - B. User-Agent
+   - C. Referer
+   - **User's answer:** A
+
+5. **Identify this body format: `name=Rahul&age=21`.**
+   - A. JSON
+   - B. XML
+   - C. URL Encoded
+   - **User's answer:** C
+
+6. **Identify this body format: `{"name":"Rahul","age":21}`.**
+   - A. JSON
+   - B. XML
+   - C. Multipart
+   - **User's answer:** A
+
+7. **Identify this body format: `<name>Rahul</name>`.**
+   - A. URL Encoded
+   - B. XML
+   - C. JSON
+   - **User's answer:** B
+
+8. **Which format is commonly used to send an image/file together with text fields in one form submission?**
+   - A. Multipart/Form-Data
+   - B. URL Encoded
+   - C. Plain text
+   - **User's answer:** A
+
+9. **Which character separates fields in URL-encoded form data?**
+   - A. `#`
+   - B. `&`
+   - C. `?`
+   - **User's answer:** B
+
+10. **What separates the individual parts in multipart form data?**
+    - A. Cookie
+    - B. Boundary
+    - C. Host
+    - **User's answer:** B
+
+### E. API knowledge quiz (2026-12-29)
+
+**User's submitted answer sequence:** `B, A, C, A, C`. **Score:** Not recorded.
+
+1. **What does API stand for?**
+   - A. Application Programming Interface
+   - B. Automatic Program Internet
+   - C. Application Private Information
+   - **User's submitted answer:** B
+
+2. **In the restaurant analogy, which role represents an API?**
+   - A. Customer
+   - B. Waiter
+   - C. Food
+   - **User's submitted answer:** A
+
+3. **Which is a common API response format?**
+   - A. JSON
+   - B. CSS
+   - C. PNG only
+   - **User's submitted answer:** C
+
+4. **What does `/api/products` represent?**
+   - A. Cookie
+   - B. API endpoint path
+   - C. Status code
+   - **User's submitted answer:** A
+
+5. **Is an API always a website with buttons and images?**
+   - A. Yes
+   - B. No
+   - **User's submitted answer:** C (as preserved in the submitted sequence; the recovered question offered only A and B, so this response is ambiguous and is not graded).
+
+### F. CSP question (2026-12-29)
+
+**Question:** In a Content Security Policy (CSP) configuration, which property can be set to define where scripts can be loaded from?
+
+**Answer:** `script-src`.
+
+### G. Questions announced or discussed but not recoverable
+
+A separate HTTP response quiz was announced as an eight-question quiz, but its exact questions, options, and answers are not available in the recovered conversation record. The later API and request-header quizzes are documented above. No missing questions or answer choices have been made up.
 
 ## 16. Practical evidence and completion status
 
