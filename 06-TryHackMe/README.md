@@ -1,13 +1,12 @@
 # TryHackMe
 
-Use this section for room notes and learning evidence. Start with the [Web Application Overview study notes](Web-Application-Overview.md) from 2026-12-27.
+This section contains one consolidated web-application room-study record:
 
-## Write-up checklist
-- Room name and completion date
-- Learning objectives
-- Concepts and tools used
-- Steps performed and verified findings
-- Questions or challenges that required further research
-- Key takeaways and remediation concepts
+- [Web Application Overview — Consolidated Study Notes](Web-Application-Overview.md)
 
-Respect platform rules. Do not publish flags, answers, or walkthrough material where the platform's rules prohibit disclosure. Never invent completion status.
+The document combines the web-application topics discussed across the study chats dated 2026-12-27 to 2026-12-29, including architecture, URLs, HTTP, request formats, APIs, and security headers. Quiz results are recorded where verified. Official room completion is not claimed because it was not confirmed in the study history.
+
+## Write-up standards
+- Record only tasks actually completed.
+- Include verified steps, observations, and evidence where allowed.
+- Do not publish flags, credentials, or walkthrough content where platform rules prohibit disclosure.
