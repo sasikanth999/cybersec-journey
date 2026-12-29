@@ -8,7 +8,7 @@
 - Common web vulnerabilities and secure remediation
 
 ## Learning notes
-Add one Markdown file per lesson or closely related topic. Suggested filename: `YYYY-MM-DD-web-applications-basics.md`.
+- [Web Applications Basics](Web-Applications-Basics.md) — 2026-12-29
 
 ## Lab evidence
 For hands-on work, record the authorized lab, objective, request/response evidence, observations, impact, and remediation. Never test a real system without permission.
