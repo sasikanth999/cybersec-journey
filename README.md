@@ -20,17 +20,12 @@ I am building practical skills in **Security Operations (SOC)** and **penetratio
 
 ## Repository map
 
-- [01 - Networking](01-Networking/README.md)
-- [02 - Linux](02-Linux/README.md)
-- [03 - Web Application Security](03-Web-Application-Security/README.md)
-- [04 - Security Tools](04-Security-Tools/README.md)
-- [05 - SOC](05-SOC/README.md)
-- [06 - TryHackMe](06-TryHackMe/README.md)
-- [07 - PortSwigger](07-PortSwigger/README.md)
-- [08 - Hack The Box](08-Hack-The-Box/README.md)
-- [09 - Projects](09-Projects/README.md)
-- [Write-up template](TEMPLATES/WRITEUP-TEMPLATE.md)
+- [Web application security notes](03-Web-Application-Security/README.md)
+- [TryHackMe](06-TryHackMe/README.md)
 - [Progress tracker](PROGRESS-TRACKER.md)
+- [Write-up template](TEMPLATES/WRITEUP-TEMPLATE.md)
+
+More sections will be added when I have real work for them.
 
 ## Learning platforms
 

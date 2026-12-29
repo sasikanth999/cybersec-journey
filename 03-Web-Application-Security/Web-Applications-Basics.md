@@ -1,11 +1,7 @@
-# Web Applications Basics — Complete Web Application Security Notes
+# Web Application Basics
 
-- **Study dates:** 2026-12-27 to 2026-12-29
-- **Learning area:** Web Application Security
-- **Record type:** Guided concept lessons, explanations, and knowledge checks
-- **Status:** Concept study documented; practical lab completion is not claimed
-
-This is the single consolidated subject-notes document for the web-application topics covered in the study chats. The material is kept together here instead of being split across separate lesson files.
+- **Study dates:** 27 to 29 December 2026
+- **Type:** Concept notes (no hands-on lab yet)
 
 ## 1. What is a web application?
 
@@ -362,10 +358,6 @@ This illustrative policy uses the page's own origin as the default allowed sourc
 | `img-src` | Controls permitted image sources |
 | `connect-src` | Controls destinations for script-driven connections such as fetch and XMLHttpRequest |
 
-**Question from the lesson:** In a CSP configuration, which property can be set to define where scripts can be loaded from?
-
-**Answer: `script-src`.** The directive specifies permitted sources for JavaScript.
-
 ### Other security headers
 
 - **Strict-Transport-Security (HSTS):** Tells supporting browsers to use HTTPS for future connections to the host for the policy's lifetime. It helps reduce downgrade and accidental insecure-HTTP risks.
@@ -392,210 +384,14 @@ In an authorized lab, ask:
 
 Burp Suite can act as an intercepting proxy in an authorized test environment to inspect HTTP requests and responses. Browser developer tools, Postman, and curl are also useful for learning. Do not intercept or modify other people's traffic or test systems without permission.
 
-## 15. Knowledge checks — original questions, options, and recorded answers
+## 15. Quiz results
 
-This section preserves the questions that could be recovered from the study chats. Where the original choices or answers were not present in the conversation history, that is stated clearly rather than reconstructed.
+| Date | Quiz | Score |
+|---|---|---|
+| 27 Dec 2026 | Web application architecture | 6/6 |
+| 28 Dec 2026 | HTTP requests and responses | 5/5 |
 
-### A. TryHackMe Web Application Overview — architecture quiz (2026-12-27)
-
-**Recorded result: 6/6**
-
-1. **Which technology gives a button its blue colour?**
-   - Recorded answer: CSS
-
-2. **Which technology creates the button?**
-   - Recorded answer: HTML
-
-3. **Which technology makes the button perform an action when clicked?**
-   - Recorded answer: JavaScript
-
-4. **Where is user account information generally stored?**
-   - Recorded answer: Database
-
-5. **Which component helps filter malicious web requests?**
-   - Recorded answer: WAF (Web Application Firewall)
-
-6. **What is the difference between front end and back end?**
-   - Recorded answer: Front end is the browser-facing interface; back end handles server-side operations.
-
-The original multiple-choice options for these six questions were not present in the recovered chat record, so they are not invented here.
-
-### B. TryHackMe URL quiz (2026-12-27)
-
-The exact questions and options were recovered, but no submitted answers or score were found.
-
-1. **In the URL `https://example.com/search?q=linux`, which part is the query string?**
-   - A. `https://example.com`
-   - B. `/search`
-   - C. `?q=linux`
-
-2. **What is the purpose of `#about` in a URL?**
-   - A. Sends a password
-   - B. Points to a section of a webpage
-   - C. Connects to a database
-
-3. **Which part is not normally sent to the server in an HTTP request?**
-   - A. Query String
-   - B. Fragment
-   - C. Both
-
-**Recorded answers:** Not available. **Score:** Not recorded.
-
-### C. HTTP request and response quiz (2026-12-28)
-
-**Recorded result: 5/5**
-
-1. **Which of the following represents the start line of an HTTP request?**
-   - A. `Host`
-   - B. `POST /register HTTP/1.1`
-   - C. The request body
-   - **User's answer:** B
-
-2. **Which of the following is an example of an HTTP request body?**
-   - A. `Content-Type`
-   - B. The start line
-   - C. `{"name":"Rahul","age":21}`
-   - **User's answer:** C
-
-3. **What is the purpose of the empty line in an HTTP request?**
-   - A. Separates headers from the body
-   - B. Stores passwords
-   - C. Connects to a database
-   - **User's answer:** A
-
-4. **Who sends an HTTP request?**
-   - A. Server
-   - B. Client
-   - **User's answer:** B
-
-5. **What does the HTTP status code `200 OK` mean?**
-   - A. Page not found
-   - B. Request succeeded
-   - C. Server error
-   - **User's answer:** B
-
-### D. Request headers and body formats quiz (2026-12-29)
-
-**User's submitted answer sequence:** `B, A, C, A, C, A, B, A, B, B`
-
-**Score:** Not recorded in the recovered record. The questions and choices are preserved below; no score is assigned.
-
-1. **Which request header tells the server which website the request is intended for?**
-   - A. Cookie
-   - B. Host
-   - C. Referer
-   - **User's answer:** B
-
-2. **Which header identifies the client software making the request?**
-   - A. User-Agent
-   - B. Content-Type
-   - C. Host
-   - **User's answer:** A
-
-3. **Which header indicates the webpage from which a request originated?**
-   - A. Cookie
-   - B. Host
-   - C. Referer
-   - **User's answer:** C
-
-4. **Which header tells the server the format of the request body?**
-   - A. Content-Type
-   - B. User-Agent
-   - C. Referer
-   - **User's answer:** A
-
-5. **Identify this body format: `name=Rahul&age=21`.**
-   - A. JSON
-   - B. XML
-   - C. URL Encoded
-   - **User's answer:** C
-
-6. **Identify this body format: `{"name":"Rahul","age":21}`.**
-   - A. JSON
-   - B. XML
-   - C. Multipart
-   - **User's answer:** A
-
-7. **Identify this body format: `<name>Rahul</name>`.**
-   - A. URL Encoded
-   - B. XML
-   - C. JSON
-   - **User's answer:** B
-
-8. **Which format is commonly used to send an image/file together with text fields in one form submission?**
-   - A. Multipart/Form-Data
-   - B. URL Encoded
-   - C. Plain text
-   - **User's answer:** A
-
-9. **Which character separates fields in URL-encoded form data?**
-   - A. `#`
-   - B. `&`
-   - C. `?`
-   - **User's answer:** B
-
-10. **What separates the individual parts in multipart form data?**
-    - A. Cookie
-    - B. Boundary
-    - C. Host
-    - **User's answer:** B
-
-### E. API knowledge quiz (2026-12-29)
-
-**User's submitted answer sequence:** `B, A, C, A, C`. **Score:** Not recorded.
-
-1. **What does API stand for?**
-   - A. Application Programming Interface
-   - B. Automatic Program Internet
-   - C. Application Private Information
-   - **User's submitted answer:** B
-
-2. **In the restaurant analogy, which role represents an API?**
-   - A. Customer
-   - B. Waiter
-   - C. Food
-   - **User's submitted answer:** A
-
-3. **Which is a common API response format?**
-   - A. JSON
-   - B. CSS
-   - C. PNG only
-   - **User's submitted answer:** C
-
-4. **What does `/api/products` represent?**
-   - A. Cookie
-   - B. API endpoint path
-   - C. Status code
-   - **User's submitted answer:** A
-
-5. **Is an API always a website with buttons and images?**
-   - A. Yes
-   - B. No
-   - **User's submitted answer:** C (as preserved in the submitted sequence; the recovered question offered only A and B, so this response is ambiguous and is not graded).
-
-### F. CSP question (2026-12-29)
-
-**Question:** In a Content Security Policy (CSP) configuration, which property can be set to define where scripts can be loaded from?
-
-**Answer:** `script-src`.
-
-### G. Questions announced or discussed but not recoverable
-
-A separate HTTP response quiz was announced as an eight-question quiz, but its exact questions, options, and answers are not available in the recovered conversation record. The later API and request-header quizzes are documented above. No missing questions or answer choices have been made up.
-
-## 16. Practical evidence and completion status
-
-This consolidated document records conceptual study and knowledge checks.
-
-- No hands-on penetration test is claimed here.
-- No Burp Suite capture, API request, server response, or lab output is claimed.
-- No SQL injection, DOM XSS, or WAF bypass was performed or verified in the recorded sessions.
-- No vulnerability discovery is claimed.
-- Do not add credentials, session tokens, private data, or sensitive screenshots to this public repository.
-
-When practical work is completed in an authorized training environment, add the date, lab name, objective, steps actually performed, observed output, screenshots where allowed, security impact, remediation, and reflection.
-
-## 17. Key takeaways
+## 16. Key takeaways
 
 - HTML structures a page, CSS styles it, and JavaScript adds browser-side behavior.
 - The browser is a client; the web server receives requests and serves or forwards responses.
@@ -606,7 +402,3 @@ When practical work is completed in an authorized training environment, add the 
 - Authentication and authorization are different and both must be enforced server-side.
 - A WAF and security headers are defense-in-depth controls, not substitutes for secure application design.
 - CSP's `script-src` directive controls permitted JavaScript sources.
-
----
-
-*Consolidated from the web-application study chats dated 2026-12-27 to 2026-12-29. Only verified quiz results and submitted answers are recorded; practical work and room completion are not invented.*

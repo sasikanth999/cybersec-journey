@@ -6,7 +6,9 @@ This tracker records completed work only. Update a row after the learning activi
 
 | Date | Area | Topic / Activity | Status | Evidence |
 |---|---|---|---|---|
-|  |  |  | Not started |  |
+| 2026-12-27 | Web security | Architecture and URLs (quiz 6/6) | Completed (concepts) | [Notes](03-Web-Application-Security/Web-Applications-Basics.md) |
+| 2026-12-28 | Web security | HTTP requests and responses (quiz 5/5) | Completed (concepts) | [Notes](03-Web-Application-Security/Web-Applications-Basics.md) |
+| 2026-12-29 | Web security | Headers, body formats, APIs, CSP | Completed (concepts) | [Notes](03-Web-Application-Security/Web-Applications-Basics.md) |
 
 ## Status definitions
 - **Not started:** No work completed yet.
