@@ -1,6 +1,6 @@
 # TryHackMe
 
-Use this section for room notes and learning evidence.
+Use this section for room notes and learning evidence. Start with the [Web Application Overview study notes](Web-Application-Overview.md) from 2026-12-27.
 
 ## Write-up checklist
 - Room name and completion date
