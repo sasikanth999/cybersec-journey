@@ -22,7 +22,7 @@ I am building practical skills in **Security Operations (SOC)** and **penetratio
 
 - [01 - Networking](01-Networking/README.md)
 - [02 - Linux](02-Linux/README.md)
-- [03 - Web Security](03-Web-Security/README.md)
+- [03 - Web Application Security](03-Web-Application-Security/README.md)
 - [04 - Security Tools](04-Security-Tools/README.md)
 - [05 - SOC](05-SOC/README.md)
 - [06 - TryHackMe](06-TryHackMe/README.md)
