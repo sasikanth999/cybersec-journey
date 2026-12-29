@@ -1,3 +1,18 @@
+## Complete chapter material
+
+This lesson is now organized into detailed topic files:
+
+- [Web application fundamentals](web-application-fundamentals.md)
+- [HTTP requests and responses](http-requests-and-responses.md)
+- [HTTP request body formats](request-body-formats.md)
+- [APIs and API security](apis-and-api-security.md)
+- [Security headers and CSP](security-headers-and-csp.md)
+- [Quiz and revision log](quiz-and-revision.md)
+
+The overview below is a quick summary. Use the linked files for the expanded explanations and examples.
+
+---
+
 # Web Applications Basics
 
 - **Date:** 2026-12-29
