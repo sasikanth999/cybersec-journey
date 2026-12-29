@@ -1,60 +1,51 @@
-# TryHackMe — Web Application Overview
+# TryHackMe — Web Application Overview (Consolidated Room Study)
 
-- **Study date:** 2026-12-27
-- **Platform:** TryHackMe (THM)
-- **Topic:** Web Application Overview
-- **Record type:** Concept study and knowledge quiz
-- **Quiz result:** 6/6
-- **Room completion:** Not confirmed in the available study record
+- **Study dates recorded:** 2026-12-27 to 2026-12-29
+- **Platform:** TryHackMe study track
+- **Room/topic recorded in the study history:** Web Application Overview
+- **Record type:** One consolidated room-study document covering the web-application topics discussed across the related chats
+- **Architecture quiz:** 6/6
+- **HTTP quiz:** 5/5
+- **Request-body quiz:** Answers submitted; score not recorded
+- **Room completion:** Not confirmed
 
-> This write-up documents the concepts discussed during the THM study. It does not claim that a room was fully completed or that any vulnerability was exploited.
+> This is the single consolidated THM study record for the web-application topics covered in the related study chats. It records what was discussed and assessed. It does not claim that the official room was fully completed, that all platform tasks were solved, or that an exploit was performed.
 
 ## 1. Learning objectives
 
-Understand web application architecture and distinguish the front end, back end, browser, web server, database, WAF, and URL components.
+Understand how web applications work and identify the roles of the front end, back end, browser, web server, database, WAF, URLs, HTTP, request bodies, APIs, and browser security headers. Learn how these components relate to web application security.
 
 ## 2. Front end and back end
 
-The **front end** is the browser-facing part of an application. It presents the interface and handles user interaction.
+The **front end** is the browser-facing interface that presents content and handles user interaction.
 
-| Technology | Role |
-|---|---|
-| HTML | Defines page structure and content |
-| CSS | Controls appearance and layout |
-| JavaScript | Adds behavior and interactivity |
+| Technology | Role | Memory aid |
+|---|---|---|
+| HTML | Defines page structure and content | Structure |
+| CSS | Controls appearance and layout | Style |
+| JavaScript | Adds behavior and interactivity | Behavior |
 
-Memory aid: HTML is the structure, CSS is the appearance, and JavaScript is the behavior.
+The **back end** performs server-side processing. It may apply business rules, authenticate users, authorize actions, communicate with databases, and return responses.
 
-The **back end** performs server-side processing. It can receive requests, apply business rules, authenticate users, authorize actions, communicate with databases, and return responses.
+Security principle: client-side code and controls can be inspected or changed by users. Hiding a button or disabling a field does not prevent a crafted request. Enforce validation and authorization on the server.
 
-Important security principle: browser-side controls can be changed by users. Security-sensitive validation and authorization must be enforced on the server.
+## 3. Browser, web server, database, and WAF
 
-## 3. Browser versus web server
+- **Browser:** A client application that requests, receives, and displays web content.
+- **Web server:** Receives HTTP requests and serves responses or forwards requests to application components.
+- **Back-end application:** Runs application logic and business rules.
+- **Database:** Stores information such as accounts, products, orders, and messages. It should be accessed through controlled server-side logic.
+- **WAF (Web Application Firewall):** Monitors HTTP traffic and may block or flag requests matching configured rules.
 
-- **Web browser:** A client application that requests, receives, and displays web content.
-- **Web server:** Software or infrastructure that receives HTTP requests and serves responses or forwards requests to application components.
+A WAF is an additional defensive layer. It does not replace secure code, input validation, authentication, or authorization.
 
-Memory aid: the browser requests and displays; the web server receives and serves.
-
-## 4. Database and infrastructure
-
-A **database** stores and organizes application data, such as accounts, products, orders, or messages. The back end communicates with it to retrieve or update information. It should not be directly exposed to untrusted clients.
-
-A web application may also use:
-- **Web server:** Handles incoming web requests.
-- **Application server / backend:** Runs application logic.
-- **WAF (Web Application Firewall):** Monitors HTTP traffic and may block or flag requests that match configured rules.
-- **Supporting infrastructure:** Load balancers, caches, identity services, and network controls.
-
-A WAF is an additional defensive layer. It does not replace secure application code, input validation, authentication, or authorization.
-
-## 5. Simplified application flow
+### Simplified application flow
 
 ```text
 User
   |
   v
-Web Browser (Front End)
+Browser (Front End)
   | HTTP / HTTPS request
   v
 Web Server / WAF
@@ -72,11 +63,11 @@ Back-End Application
 Browser displays the result
 ```
 
-This is a simplified learning model. Real architectures may contain additional components or use a different arrangement.
+This is a simplified model; real architectures may include additional components.
 
-## 6. URL structure
+## 4. URL structure
 
-Example URL:
+Example:
 
 ```text
 https://example.com/products?category=books#reviews
@@ -84,84 +75,306 @@ https://example.com/products?category=books#reviews
 
 | Component | Example | Meaning |
 |---|---|---|
-| Scheme | https | Protocol used to access the resource |
+| Scheme | https | Protocol |
 | Host | example.com | Server name |
 | Path | /products | Requested resource or route |
 | Query string | ?category=books | Parameters associated with the request |
-| Fragment | #reviews | A location or reference within the resource |
+| Fragment | #reviews | Document location or client-side reference |
 
-## 7. Query strings (?)
+### Query strings (?)
 
-A query string begins with a question mark and commonly contains key-value parameters. For example, a product listing might use category=books and page=2. An ampersand separates parameters.
+A query string begins with `?` and commonly contains key-value parameters. It is normally included in the HTTP request target and sent to the server. Users can modify it, so applications must treat it as untrusted input.
 
-Users can modify query parameter values in the URL. Applications must treat these values as untrusted input. If a server constructs database queries unsafely from user-controlled values, injection vulnerabilities such as SQL injection may result. A query string by itself does not prove that an application is vulnerable.
+If a server builds database queries unsafely from user-controlled values, SQL injection may result. A query parameter alone does not prove that a vulnerability exists.
 
-## 8. URL fragments (#)
+### Fragments (#)
 
-A fragment begins with a hash symbol and commonly identifies a section or client-side state. For example, a document URL may end with #chapter-2.
+A fragment begins with `#` and is normally processed by the browser. It is **not sent as part of the HTTP request to the server**.
 
-The fragment is normally processed by the browser and is **not sent as part of the HTTP request to the server**.
+JavaScript can read fragment data. If client-side code inserts that data into a page unsafely, it may cause DOM-based XSS. A fragment itself is not automatically dangerous; the risk depends on how the application uses it.
 
-JavaScript running in the browser can read the fragment. If an application inserts fragment content into a page unsafely, it may create a DOM-based cross-site scripting (DOM XSS) vulnerability. The fragment itself is not automatically dangerous; the risk depends on how client-side code uses it.
-
-## 9. Query string versus fragment
-
-| Feature | Query string (?) | Fragment (#) |
+| Feature | Query string | Fragment |
 |---|---|---|
-| Typical purpose | Pass parameters to a resource | Identify a section or client-side state |
-| Sent in HTTP request? | Yes, as part of the request target | No, normally excluded from the HTTP request |
-| Security concern | Unsafe server-side input handling, possibly SQL injection | Unsafe client-side use, potentially DOM-based XSS |
+| Typical use | Pass parameters | Identify a section or client-side state |
+| Sent to server? | Yes, in the request target | No, normally excluded |
+| Security concern | Unsafe server-side input handling, possibly SQL injection | Unsafe client-side use, potentially DOM XSS |
 
-Remember: query strings are sent to the server; fragments are normally handled by the browser.
+Memory aid: query strings go to the server; fragments are normally handled by the browser.
 
-## 10. Security review questions
+## 5. HTTP and HTTPS
 
-1. Which parts run in the browser and which run on the server?
-2. What does the front end send to the back end?
-3. Does the server validate user-controlled query parameters?
-4. Does the server enforce authorization for requested records?
-5. Does client-side JavaScript use URL fragments safely?
-6. What role does the WAF play, and what application-level controls are still required?
+HTTP (Hypertext Transfer Protocol) is an application-layer request-response protocol used by clients and servers.
 
-## 11. Knowledge check — 2026-12-27
+HTTPS is HTTP protected by TLS. TLS helps protect confidentiality and integrity in transit and helps authenticate the server when certificate validation succeeds. HTTPS does not guarantee that the application itself is secure.
 
-- **Quiz result:** 6/6
-- **Topics included:** CSS, HTML, JavaScript, database, WAF, and front-end/back-end concepts.
+A request travels from client to server. A response travels from server to client.
 
-The study record also confirms that a browser-related question was answered correctly and that the distinction between a browser (client) and web server (which hosts or delivers web content) was discussed. The exact original quiz wording and options are not available, so they are not reconstructed.
+## 6. HTTP request structure
 
-## 12. Follow-up discussion
+An HTTP request commonly contains:
 
-URL components were discussed in a follow-up:
-- Query strings begin with a question mark, can contain parameters, and are sent to the server.
-- Fragments begin with a hash symbol and are normally not sent to the server.
-- Modifying input values can be security-relevant when an application handles them unsafely.
-- SQL injection was discussed as a possible server-side risk from unsafe query handling.
-- DOM-based XSS was discussed as a possible client-side risk when JavaScript uses fragment data unsafely.
+1. Request line / start line: method, target path, and HTTP version (in HTTP/1.x).
+2. Headers: request metadata.
+3. Blank line: separates headers from the optional body.
+4. Body: optional submitted data.
 
-HTTP request and response structure was suggested as the next topic, but completion of that next topic is not confirmed in this THM study record.
+Example:
 
-## 13. Practical evidence and limitations
+```http
+POST /login HTTP/1.1
+Host: example.com
+Content-Type: application/x-www-form-urlencoded
 
-This file records conceptual learning and quiz performance only.
-- No target URL or live application was tested as part of this write-up.
-- No SQL injection or DOM XSS exploit was performed or verified.
-- No WAF bypass was attempted.
+username=alex&password=example
+```
+
+The method is POST, the target is /login, Host identifies the requested host, Content-Type describes the body, and the body contains submitted fields. This is an educational example; never save real credentials in notes.
+
+## 7. HTTP response structure
+
+A response commonly contains:
+
+1. Status line: HTTP version, status code, and reason phrase (in HTTP/1.x).
+2. Headers: response metadata.
+3. Blank line: separates headers from the optional body.
+4. Body: returned content, if any.
+
+Example:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+<h1>Welcome</h1>
+```
+
+200 OK indicates success.
+
+## 8. HTTP methods
+
+| Method | Typical purpose |
+|---|---|
+| GET | Retrieve a resource |
+| POST | Submit data or request an operation |
+| PUT | Create or replace a resource at a specified URI, depending on the API |
+| PATCH | Apply a partial update |
+| DELETE | Request deletion |
+| HEAD | Retrieve headers without the usual response body |
+| OPTIONS | Discover communication options supported by a resource |
+
+A method does not prove that the caller is authorized. The server must enforce permissions.
+
+## 9. HTTP status codes
+
+| Range | Meaning |
+|---|---|
+| 1xx | Informational |
+| 2xx | Success |
+| 3xx | Redirection |
+| 4xx | Client error |
+| 5xx | Server error |
+
+Common codes:
+- 200 OK — request succeeded.
+- 201 Created — a resource was created.
+- 301 / 302 — redirection.
+- 400 Bad Request — request could not be processed as sent.
+- 401 Unauthorized — authentication is required or failed.
+- 403 Forbidden — server refuses the operation, commonly due to insufficient permission.
+- 404 Not Found — resource was not found.
+- 500 Internal Server Error — unexpected server condition.
+
+Remember: 401 is about authentication; 403 is about refusal or insufficient permission.
+
+## 10. HTTP headers
+
+| Header | Purpose |
+|---|---|
+| Host | Identifies the requested host |
+| User-Agent | Describes the client software |
+| Referer | May identify the page that led to the request |
+| Cookie | Sends stored cookies associated with the request |
+| Content-Type | Describes the body media type |
+| Accept | Indicates response media types the client can handle |
+| Authorization | Carries credentials or an authorization token, depending on scheme |
+
+Headers help with traffic analysis, but client-supplied values should not automatically be trusted as proof of identity or permission.
+
+## 11. HTTP request body formats
+
+The request body carries data to the server. Content-Type describes the media type the body claims to use. The server must parse and validate it.
+
+### URL-encoded form data
+
+Media type: `application/x-www-form-urlencoded`
+
+Example:
+
+```text
+username=alex&city=Guntur
+```
+
+Fields are key-value pairs separated by ampersands. This is common in traditional HTML form submissions.
+
+### Multipart form data
+
+Media type: `multipart/form-data`
+
+The body contains separate parts divided by a boundary. It is commonly used for file uploads.
+
+Security checks include upload size limits, server-side file type and content validation, safe storage, preventing unintended execution, and authorization for upload/download operations. Do not rely only on filenames or client-provided Content-Type values.
+
+### JSON
+
+Media type: `application/json`
+
+JSON (JavaScript Object Notation) is a structured format widely used by APIs.
+
+```json
+{
+  "username": "alex",
+  "active": true,
+  "roles": ["learner", "tester"]
+}
+```
+
+JSON supports objects, arrays, strings, numbers, booleans, and null values. Validate structure and values on the server.
+
+### XML
+
+Media type: `application/xml` (other XML media types also exist)
+
+```xml
+<user>
+  <username>alex</username>
+  <active>true</active>
+</user>
+```
+
+XML uses elements and attributes. Applications processing untrusted XML should configure parsers securely and consider XXE risks.
+
+| Content-Type | Likely format |
+|---|---|
+| application/x-www-form-urlencoded | URL-encoded form |
+| multipart/form-data; boundary=... | Multipart form |
+| application/json | JSON |
+| application/xml | XML |
+
+Client-side validation can be bypassed. Validate all client-submitted data on the server.
+
+## 12. APIs and API security
+
+API means **Application Programming Interface**. It defines how software components communicate. A web API commonly exposes HTTP endpoints and often returns JSON.
+
+A website presents pages and interactive content to people. An API exposes data or operations to software. A website can use APIs behind the scenes to retrieve account details, products, or messages.
+
+Illustrative endpoint examples:
+
+| Endpoint | Possible purpose |
+|---|---|
+| `GET /api/products` | Retrieve product list |
+| `GET /api/products/25` | Retrieve one product |
+| `POST /api/orders` | Submit an order |
+| `PATCH /api/profile` | Update part of a profile |
+
+### Authentication and authorization
+
+- **Authentication:** Establishes who or what is making a request.
+- **Authorization:** Determines what that identity is allowed to access or do.
+
+Memory aid: Authentication = Who are you? Authorization = What are you allowed to do?
+
+### BOLA / IDOR
+
+When an API accepts an object identifier, the server must check that the current user is permitted to access that exact object. Changing an account or order ID must not allow access to another user's data.
+
+BOLA means Broken Object Level Authorization. IDOR means Insecure Direct Object Reference.
+
+Other important controls include data minimization, rate limiting, input validation, safe error handling, and server-side business-logic enforcement.
+
+Tools used for learning and authorized inspection can include browser developer tools, Burp Suite, Postman, and curl. Tool availability does not grant permission to test a system.
+
+## 13. Security headers and CSP
+
+HTTP security headers let a server communicate security-related policies to a browser. They are defense-in-depth controls, not replacements for secure application code or server-side authorization.
+
+### Content Security Policy (CSP)
+
+CSP is a browser-enforced policy that restricts the sources from which a page may load resources. It can reduce the impact of some content-injection attacks, including certain XSS scenarios.
+
+Example:
+
+```http
+Content-Security-Policy: default-src 'self'; script-src 'self'
+```
+
+| Directive | Purpose |
+|---|---|
+| `default-src` | Fallback policy for resource types without a specific directive |
+| `script-src` | Controls permitted JavaScript sources |
+| `style-src` | Controls permitted style sources |
+| `img-src` | Controls permitted image sources |
+| `connect-src` | Controls destinations for script-driven connections such as fetch and XMLHttpRequest |
+
+**Study question:** Which CSP directive defines where scripts can be loaded from?
+
+**Answer: `script-src`.**
+
+### Other headers
+
+- **Strict-Transport-Security (HSTS):** Tells supporting browsers to use HTTPS for future connections for the policy's lifetime.
+- **X-Content-Type-Options: nosniff:** Prevents MIME-type sniffing in covered situations. Memory aid: do not guess the content type.
+- **Referrer-Policy:** Controls how much referrer information the browser sends when navigating between pages.
+
+These headers do not prove that an application is secure.
+
+## 14. Knowledge checks and scores
+
+### Architecture quiz — 2026-12-27
+- **Result: 6/6**
+- Topics: CSS, HTML, JavaScript, database, WAF, and front-end/back-end concepts.
+- A browser-related question was answered correctly; the browser is the client, while the web server receives and serves/forwards web content.
+- Exact original question wording and options are not available and have not been reconstructed.
+
+### HTTP quiz — 2026-12-28
+- **Result: 5/5**
+- Topics: request/response direction, HTTP message structure, 200 OK, and common HTTP methods.
+- Exact original question wording and options are not available and have not been reconstructed.
+
+### Request headers and body formats review — 2026-12-29
+- **Submitted answers:** `B, A, C, A, C, A, B, A, B, B`
+- **Score:** Not recorded; grading is unavailable.
+- Topics: Host, User-Agent, Referer, Cookie, Content-Type, URL-encoded form data, multipart form data, JSON, and XML.
+- The answer sequence is preserved without inventing a score.
+
+### CSP question — 2026-12-29
+- **Answer:** `script-src`.
+
+## 15. Practical work and room status
+
+This file records concept study and the quiz results listed above.
+
+- No live target or web application is recorded as tested.
+- No SQL injection, DOM XSS, or WAF bypass was performed or verified in the available record.
+- No Burp Suite capture, API request, or server response is claimed.
 - No flags, credentials, or lab-specific answers are included.
-- Room completion is not claimed because the available record does not confirm it.
+- **Official THM room completion is not confirmed.**
 
-When practical work is performed in a permitted THM room, add a separate dated evidence section with the room, steps, actual observations, and screenshots where allowed.
+When continuing the room in an authorized environment, record only tasks actually completed, observed results, and screenshots allowed by platform rules. Do not publish flags or walkthrough content where THM rules prohibit disclosure.
 
-## 14. Key takeaways
+## 16. Key takeaways
 
-- The front end is the browser-facing interface; the back end performs server-side processing.
+- The front end is browser-facing; the back end performs server-side processing.
 - HTML structures content, CSS styles it, and JavaScript adds behavior.
-- A browser is a client; a web server receives requests and serves or forwards responses.
-- Databases store application data and should be accessed through controlled server-side logic.
-- A WAF is a defensive layer, not a substitute for secure application design.
-- Query strings are sent to the server and must be treated as untrusted input.
-- Fragments are normally not sent to the server, but client-side JavaScript can use them unsafely.
-- SQL injection and DOM-based XSS are different vulnerability classes involving different processing contexts.
+- The browser is a client; the web server receives requests and serves or forwards responses.
+- Query strings are sent to the server; fragments are normally not.
+- HTTP requests and responses have structured parts.
+- Request bodies can use URL-encoded, multipart, JSON, or XML formats.
+- APIs expose operations and data to software.
+- Authentication and authorization are different and both must be enforced server-side.
+- WAF, CSP, HSTS, nosniff, and Referrer-Policy are additional protections, not substitutes for secure design.
+- The CSP directive for script sources is `script-src`.
 
 ---
-*Prepared from the concepts and quiz details recorded during the 2026-12-27 THM study. Unverified practical activity and room completion are deliberately not claimed.*
+
+*One consolidated THM web-application study record prepared from the related chats dated 2026-12-27 to 2026-12-29. Study progress is recorded honestly; official room completion and practical exploitation are not claimed.*
