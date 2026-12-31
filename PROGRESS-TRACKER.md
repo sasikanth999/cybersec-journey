@@ -6,7 +6,7 @@ This tracker records completed work only. Update a row after the learning activi
 
 | Date | Area | Topic / Activity | Status | Evidence |
 |---|---|---|---|---|
-|  |  |  | Not started |  |
+| 2026-12-31 | TryHackMe / Web Application Security | Walking an Application — Task 3 reviewed; Task 4 Developer Tools started, not finished | In progress | Study conversation; no completed Task 4 lab claimed |
 
 ## Status definitions
 - **Not started:** No work completed yet.
