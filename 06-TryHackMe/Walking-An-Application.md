@@ -1,16 +1,26 @@
 # Walking an Application
 
-**Date:** 30 December 2026  
 **Platform:** TryHackMe  
-**Status:** Tasks 1–3 covered, Task 4 theory covered, practical pending.
+**Date studied:** 30 December 2026 – 1 January 2027  
+**Area:** Web Application Security  
+**Status:** Room lessons reviewed. Flags confirmed for Tasks 5 and 6. Task 7 practical details are not yet confirmed.
+
+## Introduction
+
+In this room, I practised looking at a web application manually using the browser. The main idea is to understand how a website works before using automated tools.
+
+I learned to look at the pages, source code, developer tools, network requests and browser storage.
 
 ## Task 1 – Introduction
-Introduction to manually exploring web applications from a pentester's perspective.
+
+This was the room introduction, not a practical task.
 
 ## Task 2 – Exploring the Website
-I learned that before testing a website, we should understand how it works instead of randomly trying things.
 
-Things to look for:
+I learned that before testing a website, I should explore it and understand its normal features.
+
+Things to look for include:
+
 - Login and registration pages
 - Password reset
 - Contact forms
@@ -19,108 +29,181 @@ Things to look for:
 - News and article pages
 - URLs and parameters
 
-Example: `/news/article?id=1`
+Example:
 
-Here `id` is a parameter. Changing values in an authorized lab can help understand how the application retrieves content.
+```text
+/news/article?id=1
+```
 
-**Authentication:** Who are you?
-**Authorization:** What are you allowed to access?
+Here, `id` is a URL parameter. In an authorised lab, changing parameter values can help me understand how the application retrieves information.
+
+**Authentication** means proving who you are.  
+**Authorization** means checking what you are allowed to access.
 
 ## Task 3 – Viewing Page Source
-Shortcut: Ctrl + U
 
-Page source shows the HTML returned by the server. It can reveal information that is not immediately visible on the webpage.
+Shortcut: `Ctrl + U`
 
-### HTML comments
+Page source shows the HTML returned to the browser. It can contain information that is not immediately visible on the webpage.
+
+Things I learned to look for:
+
+- HTML comments
+- Links and their destinations
+- JavaScript and CSS file paths
+- Hidden or interesting page references
+- Accidentally exposed files
+
+Example of an HTML comment:
+
 ```html
 <!-- developer note -->
 ```
-Comments are not displayed normally but can be read in the source.
 
-### Links
+Comments are not normally displayed on the page, but anyone who can view the source can read them.
+
+Example of a link:
+
 ```html
 <a href="/example">Example</a>
 ```
-The href attribute shows the destination.
 
-### Common directories
-CSS and JavaScript file paths can reveal shared folders. In the lab, a publicly accessible backup was found through source investigation.
+The `href` attribute shows where the link goes.
 
-### Backup file
-The lab referenced an old backup named tmp.zip. I learned why backup files should not be publicly accessible.
+**Security lesson:** Developers should avoid leaving sensitive information in comments and should not expose backup files or private resources publicly.
 
-### Framework login
-The authorized lab included a framework login endpoint. I obtained the flag in the lab. I also considered changing the password after login, but did not confirm a password-change feature.
+## Task 4 – Developer Tools: Inspector
 
-### Security lessons
-- Remove unnecessary comments from production HTML.
-- Restrict access to backups and administration endpoints.
-- Avoid exposing sensitive files publicly.
-- Use strong credentials and proper access controls.
+Shortcut: `F12`
 
-## Task 4 – Developer Tools (Theory covered)
+The Inspector (called Elements in Chrome) lets me examine the HTML and CSS used to display a webpage.
 
-Shortcut: F12
-
-Developer tools have several useful tabs:
-- Inspector / Elements: inspect HTML and CSS.
-- Debugger / Sources: inspect JavaScript.
-- Network: observe requests and responses.
-
-### Client-side restrictions
-The lesson demonstrates a premium content overlay. The example class is:
+In the exercise, I inspected an element with this class:
 
 ```html
 <div class="premium-customer-blocker">
 ```
 
-A CSS property such as `display: block` can be changed locally to `display: none`.
+I learned that changing a CSS property such as `display: block` to `display: none` can hide an element in my own browser.
 
-This only changes how the current browser renders the page. Refreshing generally resets the local edit.
+This is only a local visual change. It does not automatically give me permission to access protected information. A refresh can restore the original page.
 
-### Important difference
-Hiding an overlay is not necessarily the same as bypassing server-side authorization. If protected content is already sent to the browser, hiding it with CSS does not protect it. The server must verify permissions before sending sensitive content.
+**Important security point:** Hiding content with CSS is not proper access control if the sensitive content has already been sent to the browser. The server must check permissions before returning protected data.
 
-**Practical status:** Not completed. I will revisit the exercise tomorrow.
+**Practical completion:** I studied this Inspector exercise. I have not separately confirmed the final practical result in these notes.
 
-## Task 5 – Debugger / Sources (Theory covered)
+## Task 5 – Developer Tools: Debugger
 
-**Date:** 31 December 2026
+The Debugger helps me inspect JavaScript and understand what happens when code runs.
 
-I learned how the browser's JavaScript debugger can help us understand what a web application is doing behind the scenes.
+- Firefox and Safari call this tool **Debugger**.
+- Chrome calls it **Sources**.
+- Minification removes unnecessary spaces, tabs and line breaks to reduce file size.
+- Obfuscation makes code harder to understand.
+- Pretty Print formats minified code so it is easier to read.
+- A breakpoint pauses JavaScript execution at a selected line.
 
-- In Firefox and Safari, this tool is called **Debugger**.
-- In Google Chrome, it is called **Sources**.
-- JavaScript files can be difficult to read when they are minified. The **Pretty Print** option formats the code so it is easier to inspect.
-- A breakpoint pauses JavaScript execution at a selected line. This lets us inspect what happens when the code reaches that point.
-
-### What the TryHackMe exercise covered
-
-- Open the Contact page in the Acme IT Support lab.
-- Find the JavaScript file named `flash.min.js`.
-- Use Pretty Print to make the minified code easier to read.
-- Set a breakpoint on line 110 at:
+In the TryHackMe exercise, I opened `flash.min.js`, used Pretty Print and found this line:
 
 ```javascript
 flash['remove']();
 ```
 
-- Refresh the page to make the code run and pause at the breakpoint. The exercise uses this to investigate the flash message and reveal the lab flag.
+I placed a breakpoint on the line and refreshed the page. The debugger paused before the flash message was removed, allowing me to inspect what was happening and reveal the lab flag.
 
-**Practical status:** The debugger method was covered in the lesson, but I have not confirmed the flag in my own lab run yet. I am not marking the practical exercise as completed.
+**Result:** I found the flag in the lab.
 
-## What I learned today
-- Explore the website before testing.
-- Read URLs and parameters carefully.
-- Page source can expose useful information.
-- Old backups can create security risks.
-- Browser-side restrictions alone are not reliable security.
-- Understand the difference between frontend changes and backend access control.
+**Real-world use:** A pentester can use the debugger to understand JavaScript execution, inspect variables and investigate client-side application logic.
 
-## Next session
-- Finish Task 4 practical.
-- Continue the remaining tasks in the room.
-- Add only verified results and screenshots where appropriate.
+## Task 6 – Developer Tools: Network
 
-## Scope
-These notes are based on the authorized TryHackMe training lab and are for educational purposes.
+The Network tab records requests made by the browser when a webpage loads or when I interact with it.
+
+I learned that it can show requests for:
+
+- HTML pages
+- CSS and JavaScript files
+- Images
+- API data
+- Form submissions
+
+### AJAX
+
+AJAX allows a webpage to send and receive data in the background without needing to reload the whole page.
+
+In the exercise, I opened the Contact page, kept the Network tab open, filled in the contact form and clicked **Send Message**. A new request appeared in the Network tab.
+
+I examined the request and learned about:
+
+- **Headers:** Information about the request and response.
+- **Cookies:** Cookie data sent with the request.
+- **Request / Payload:** Data submitted by the form.
+- **Response:** Data returned by the server.
+
+I followed the page used to process the form submission and found the lab flag.
+
+**Result:** I found the flag in the lab.
+
+**Real-world use:** The Network tab helps me understand how the browser communicates with the server and inspect form submissions, request parameters, cookies, headers and responses.
+
+## Task 7 – Developer Tools: Storage
+
+The Storage tab shows data that a website stores in the browser.
+
+I learned about four storage options:
+
+| Storage | What it does |
+|---|---|
+| Local Storage | Keeps data in the browser until it is removed. It normally remains after closing the browser. |
+| Session Storage | Stores data for a particular tab/session and is normally cleared when that tab is closed. |
+| Cookies | Small pieces of data used for things such as session management and preferences. |
+| Cache Storage | Stores resources such as scripts and images for reuse. |
+
+### Cookie security attributes
+
+Cookies are important during a manual web application assessment because they may contain session identifiers or other authentication-related data.
+
+I learned these three attributes:
+
+| Attribute | Purpose |
+|---|---|
+| `HttpOnly` | Prevents JavaScript from reading the cookie. |
+| `Secure` | Allows the cookie to be sent only over HTTPS. |
+| `SameSite` | Controls when cookies are sent with cross-site requests and helps reduce CSRF risk. |
+
+A session cookie should be protected carefully. If an attacker gets a valid session cookie, they may be able to act as that user, depending on the application's protections.
+
+**Practical exercise described by the room:** Create an account at the lab's signup page, open the Storage tab and inspect the website's cookies.
+
+**Practical completion:** I reviewed the task instructions and concepts. I have not recorded the signup and cookie-inspection result, so I am not marking that practical step as completed yet.
+
+**Safety note:** Do not share real session cookies, tokens or passwords in public notes or screenshots.
+
+## Final Room Summary
+
+This room taught me to manually inspect a web application using only the browser.
+
+The main things I practised or studied were:
+
+1. Exploring the website and understanding its features.
+2. Checking page source for comments, links and exposed information.
+3. Inspecting HTML and CSS with the Inspector.
+4. Using the Debugger, Pretty Print and breakpoints to understand JavaScript.
+5. Watching network requests and form submissions in the Network tab.
+6. Understanding browser storage and cookie security attributes.
+
+The main lesson for me is that I should understand how an application works before depending on automated scanners. Careful observation can reveal useful information and possible security weaknesses.
+
+## What I Need to Remember
+
+- A client-side change does not mean server-side access control has been bypassed.
+- Minification and obfuscation are different.
+- Breakpoints pause JavaScript execution.
+- AJAX sends and receives data in the background.
+- Network requests can reveal how forms and other features communicate with the server.
+- Cookies and browser storage may contain sensitive session-related information.
+- Never publish real credentials, session tokens or private user data.
+
+## Scope and Notes
+
+All practical testing described here belongs to the authorised TryHackMe training environment. I have recorded only the results I confirmed during the exercises. Where I have not confirmed a practical result, I have left it marked as unconfirmed.
