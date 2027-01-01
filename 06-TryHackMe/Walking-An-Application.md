@@ -83,6 +83,32 @@ Hiding an overlay is not necessarily the same as bypassing server-side authoriza
 
 **Practical status:** Not completed. I will revisit the exercise tomorrow.
 
+## Task 5 – Debugger / Sources (Theory covered)
+
+**Date:** 31 December 2026
+
+I learned how the browser's JavaScript debugger can help us understand what a web application is doing behind the scenes.
+
+- In Firefox and Safari, this tool is called **Debugger**.
+- In Google Chrome, it is called **Sources**.
+- JavaScript files can be difficult to read when they are minified. The **Pretty Print** option formats the code so it is easier to inspect.
+- A breakpoint pauses JavaScript execution at a selected line. This lets us inspect what happens when the code reaches that point.
+
+### What the TryHackMe exercise covered
+
+- Open the Contact page in the Acme IT Support lab.
+- Find the JavaScript file named `flash.min.js`.
+- Use Pretty Print to make the minified code easier to read.
+- Set a breakpoint on line 110 at:
+
+```javascript
+flash['remove']();
+```
+
+- Refresh the page to make the code run and pause at the breakpoint. The exercise uses this to investigate the flash message and reveal the lab flag.
+
+**Practical status:** The debugger method was covered in the lesson, but I have not confirmed the flag in my own lab run yet. I am not marking the practical exercise as completed.
+
 ## What I learned today
 - Explore the website before testing.
 - Read URLs and parameters carefully.
